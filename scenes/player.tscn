@@ -240,7 +240,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"arrow_right",
 "speed": 10.0
 }, {
@@ -263,7 +263,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a8ls1")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_right",
 "speed": 10.0
 }, {
@@ -326,7 +326,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pf23h")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump_attack",
 "speed": 10.0
 }, {
@@ -416,7 +416,7 @@ script = ExtResource("1_g2els")
 position = Vector2(48.000004, -35)
 scale = Vector2(4.5950003, 4.0450006)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"run_right"
+animation = &"arrow_right"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818124628]

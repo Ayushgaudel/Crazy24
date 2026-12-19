@@ -4,14 +4,16 @@ extends CharacterBody2D
 @export_category("Stats")
 @export var speed: int = 400
 
+var attacking = false
 
-func _physics_process(delta: float) -> void:
+
+
+
+func _physics_process(_delta: float) -> void:
+	if attacking:
+		return
 	movement()
-		
-
-
-
-	
+	attack()
 
 
 
@@ -37,7 +39,7 @@ func movement() -> void:
 			move_direction.y += 1
 			
 		velocity = move_direction.normalized() * speed
-		
+	
 		move_and_slide()	
 		
 		
@@ -47,11 +49,22 @@ func movement() -> void:
 			
 		elif move_direction.x < 0:
 			animated_sprite_2d.flip_h = true
-		
+			animated_sprite_2d.play("run_right")
+			
 		elif move_direction.y > 0:
-			animated_sprite_2d.play("run_down")
+			animated_sprite_2d.play("run_right")
 			
 		elif move_direction.y < 0:
 			animated_sprite_2d.play("run_up")
+		else:
+			animated_sprite_2d.play("idle")
 
-		
+
+
+
+func attack():
+	if Input.is_action_just_pressed("attack"):
+		attacking = true
+		animated_sprite_2d.play("attack_right")
+		await animated_sprite_2d.animation_finished
+		attacking = false
