@@ -261,3 +261,5 @@ input_pickable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack" unique_id=1756491756]
 position = Vector2(111.71875, -30.75)
 shape = SubResource("RectangleShape2D_a3pup")
+
+[connection signal="body_entered" from="attack" to="." method="_on_attack_body_entered"]

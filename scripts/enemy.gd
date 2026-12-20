@@ -1,15 +1,62 @@
 extends CharacterBody2D
 
 @export_category("Stats")
-@export var hitpoints: int= 150
+@export var health: int= 5
 @onready var collision_shape_2d: CollisionShape2D = $attack/CollisionShape2D
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player = $"../player"
 
+@export var damage: int = 10
 
+@export var speed: int = 200
+@export var detect_range: int = 400  
+@export var attack_range: int = 70  
+var attacking = false
+
+func _physics_process(delta: float) -> void:
+	if attacking:
+		return
+	attack_distance()
+
+func movement():
+	pass
+		
+	
+func attack():
+	attacking = true
+	animated_sprite_2d.play("attack_right")
+	collision_shape_2d.disabled = false
+	await animated_sprite_2d.animation_finished
+	collision_shape_2d.disabled= true
+	attacking = false
+	
 func take_damage(damage_taken: int) -> void:
-	hitpoints -= damage_taken
-	if hitpoints <= 0:
+	health -= damage_taken
+	if health <= 0:
 		death()
 		
 		
 func death():
 	queue_free()
+
+
+func attack_distance():
+	var distance = global_position.distance_to(player.global_position)
+	if distance < attack_range:
+		attack()
+	elif distance < detect_range:
+		var direction = global_position.direction_to(player.global_position)
+		velocity = direction * speed
+		move_and_slide()
+		animated_sprite_2d.play("run_right")
+		animated_sprite_2d.flip_h = direction.x < 0
+	else:
+		animated_sprite_2d.play("idle")
+		
+	
+		
+
+
+func _on_attack_body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		body.take_damage(damage)

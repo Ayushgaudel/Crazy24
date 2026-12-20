@@ -6,10 +6,10 @@ extends CharacterBody2D
 @onready var collision_shape_2d_2: CollisionShape2D = $arrow_hit/CollisionShape2D2
 @onready var collision_shape_2d_3: CollisionShape2D = $attack_jump/CollisionShape2D3
 
-
+@export var attack_damage: int = 25
 @export_category("Stats")
 @export var speed: int = 400
-
+@export var damage: int = 25
 var attacking = false
 var arrow_attacking = false
 var jump_attacking = false

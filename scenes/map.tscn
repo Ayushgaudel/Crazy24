@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://0dnrqoluivp1" path="res://assets/Tiny Swords (Free Pack)/Terrain/Resources/Wood/Trees/Tree4.png" id="13_m335s"]
 [ext_resource type="Texture2D" uid="uid://db5my8iyhw1ej" path="res://assets/Tiny Swords (Free Pack)/Terrain/Decorations/Rocks/Rock4.png" id="14_n1psn"]
 [ext_resource type="PackedScene" uid="uid://4nsfdm0w8cvc" path="res://scenes/player.tscn" id="15_c00ee"]
+[ext_resource type="PackedScene" uid="uid://dq8mkg6eiuoht" path="res://scenes/enemy/enemy.tscn" id="16_p7tei"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_paxxb"]
 texture = ExtResource("1_4xfga")
@@ -327,6 +328,7 @@ sources/0 = SubResource("TileSetAtlasSource_0cso3")
 texture = ExtResource("6_gw3fx")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-20.490398, 6.519676, -28.562374, -7.1405945, -22.35316, -15.833492, -11.487041, -24.52639, 2.4836884, -26.078693, 13.970734, -21.421783, 25.457771, -8.382435, 27.94146, 1.2418442, 18.006721, 3.1046066, 4.346451, 8.692902, -7.1405907, 8.382439, -15.833488, 7.1405945)
 1:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4b7dj"]
@@ -418,6 +420,7 @@ texture_region_size = Vector2i(64, 64)
 
 [sub_resource type="TileSet" id="TileSet_higsq"]
 tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 49
 sources/0 = SubResource("TileSetAtlasSource_sq6bu")
 sources/1 = SubResource("TileSetAtlasSource_4b7dj")
 sources/2 = SubResource("TileSetAtlasSource_2cfcp")
@@ -457,3 +460,6 @@ tile_set = SubResource("TileSet_higsq")
 
 [node name="player" parent="." unique_id=315972358 instance=ExtResource("15_c00ee")]
 position = Vector2(-1, 188)
+
+[node name="enemy" parent="." unique_id=536232770 instance=ExtResource("16_p7tei")]
+position = Vector2(275, 201)
