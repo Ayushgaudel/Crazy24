@@ -18,10 +18,7 @@ func _physics_process(delta: float) -> void:
 		return
 	attack_distance()
 
-func movement():
-	pass
-		
-	
+
 func attack():
 	attacking = true
 	animated_sprite_2d.play("attack_right")
@@ -54,7 +51,7 @@ func attack_distance():
 		animated_sprite_2d.play("idle")
 		
 	
-		
+
 
 
 func _on_attack_body_entered(body: Node2D) -> void:
