@@ -66,6 +66,12 @@ jumpattack={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="map"
+2d_physics/layer_5="enemy_damage"
+2d_physics/layer_6="player_damage"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

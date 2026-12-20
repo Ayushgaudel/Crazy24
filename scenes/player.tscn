@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4nsfdm0w8cvc"]
 
 [ext_resource type="Script" uid="uid://ng201yyawd77" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://bfh4v08fkpvc3" path="res://assets/Tiny RPG Character Asset Pack v1.02 -Free Soldier&Orc/Soldier/Soldier with shadows/run_up.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://bfh4v08fkpvc3" path="res://assets/player assets/Soldier/Soldier with shadows/run_up.png" id="2_g2els"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3vyb7"]
 load_path = "res://.godot/imported/Soldier.png-83474e0c162dda98ceb95816ab4b7c9c.ctex"
@@ -409,15 +409,27 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wlb43"]
 size = Vector2(30, 34)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8o6yl"]
+size = Vector2(189.26953, 169)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8o6yl"]
+radius = 411.01947
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(265, 142)
+
 [node name="player" type="CharacterBody2D" unique_id=315972358]
+collision_layer = 32
+collision_mask = 0
 script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2064702678]
 position = Vector2(48.000004, -35)
 scale = Vector2(4.5950003, 4.0450006)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"arrow_right"
+animation = &"attack_right"
 autoplay = "idle"
+frame = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818124628]
 position = Vector2(48, -36)
@@ -425,3 +437,24 @@ shape = SubResource("RectangleShape2D_wlb43")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1968263819]
 position = Vector2(50, -36)
+
+[node name="attack_sword" type="Area2D" parent="." unique_id=2011975404]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack_sword" unique_id=754883526]
+position = Vector2(49.634766, -40.5)
+shape = SubResource("RectangleShape2D_8o6yl")
+
+[node name="arrow_hit" type="Area2D" parent="." unique_id=2082241619]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="arrow_hit" unique_id=824881684]
+position = Vector2(39, -20)
+shape = SubResource("CircleShape2D_8o6yl")
+
+[node name="attack_jump" type="Area2D" parent="." unique_id=1168476857]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="attack_jump" unique_id=1428049446]
+position = Vector2(49, -43)
+shape = SubResource("RectangleShape2D_g2els")

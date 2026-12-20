@@ -1,5 +1,11 @@
 extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var attack_sword: Area2D = $attack_sword
+@onready var collision_shape_2d: CollisionShape2D = $attack_sword/CollisionShape2D
+
+@onready var collision_shape_2d_2: CollisionShape2D = $arrow_hit/CollisionShape2D2
+@onready var collision_shape_2d_3: CollisionShape2D = $attack_jump/CollisionShape2D3
+
 
 @export_category("Stats")
 @export var speed: int = 400
@@ -8,7 +14,9 @@ var attacking = false
 var arrow_attacking = false
 var jump_attacking = false
 
+
 func _physics_process(_delta: float) -> void:
+	
 	if jump_attacking:
 		return
 	if arrow_attacking:
@@ -19,7 +27,8 @@ func _physics_process(_delta: float) -> void:
 	attack()
 	attack_arrow()
 	jump_attack()
-
+	
+	
 func movement() -> void:
 		var move_direction: Vector2 = Vector2.ZERO
 		
@@ -66,25 +75,36 @@ func movement() -> void:
 
 
 func attack():
+	
+	collision_shape_2d.disabled = true
 	if Input.is_action_just_pressed("attack"):
 		attacking = true
 		animated_sprite_2d.play("attack_right")
+		collision_shape_2d.disabled = false
 		await animated_sprite_2d.animation_finished
 		attacking = false
-		
+		collision_shape_2d.disabled = true
+
 		
 		
 		
 func attack_arrow():
+	collision_shape_2d_2.disabled = true
 	if Input.is_action_just_pressed("arrow"):
 		arrow_attacking = true
 		animated_sprite_2d.play("arrow_right")
+		collision_shape_2d_2.disabled = false
 		await animated_sprite_2d.animation_finished
 		arrow_attacking = false
+		collision_shape_2d_2.disabled = false
+		
 		
 func jump_attack():
+	collision_shape_2d_3.disabled = true
 	if Input.is_action_just_pressed("jumpattack"):
 		jump_attacking = true
 		animated_sprite_2d.play("jump_attack")
+		collision_shape_2d_3.disabled = false
 		await animated_sprite_2d.animation_finished
 		jump_attacking = false
+		collision_shape_2d_3.disabled = true
