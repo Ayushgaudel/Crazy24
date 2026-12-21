@@ -6,10 +6,18 @@ extends CharacterBody2D
 @onready var collision_shape_2d_2: CollisionShape2D = $arrow_hit/CollisionShape2D2
 @onready var collision_shape_2d_3: CollisionShape2D = $attack_jump/CollisionShape2D3
 
-@export var attack_damage: int = 25
+
+@export var attack_damage: int = 10
 @export_category("Stats")
 @export var speed: int = 400
-@export var damage: int = 25
+@export var health: int = 100
+@onready var health_bar: ProgressBar = $HealthBar
+
+func _ready() -> void:
+	health_bar.max_value = health
+	health_bar.value = health
+	
+	
 var attacking = false
 var arrow_attacking = false
 var jump_attacking = false
@@ -96,7 +104,7 @@ func attack_arrow():
 		collision_shape_2d_2.disabled = false
 		await animated_sprite_2d.animation_finished
 		arrow_attacking = false
-		collision_shape_2d_2.disabled = false
+		collision_shape_2d_2.disabled = true
 		
 		
 func jump_attack():
@@ -108,3 +116,22 @@ func jump_attack():
 		await animated_sprite_2d.animation_finished
 		jump_attacking = false
 		collision_shape_2d_3.disabled = true
+
+
+func _on_attack_sword_body_entered(body: Node2D) -> void:
+	if body != self and body.has_method("take_damage"):
+		body.take_damage(attack_damage)
+
+func _on_attack_body_entered(body: Node2D) -> void:
+	if body != self and body.has_method("take_damage"):
+		body.take_damage(attack_damage)
+
+
+func _on_arrow_hit_body_entered(body: Node2D) -> void:
+	if body != self and body.has_method("take_damage"):
+		body.take_damage(attack_damage)
+
+
+func _on_attack_jump_body_entered(body: Node2D) -> void:
+	if body != self and body.has_method("take_damage"):
+		body.take_damage(attack_damage)

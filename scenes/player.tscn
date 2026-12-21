@@ -418,6 +418,9 @@ radius = 411.01947
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(265, 142)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2els"]
+bg_color = Color(0.10668903, 0.59113806, 1.92523e-07, 1)
+
 [node name="player" type="CharacterBody2D" unique_id=315972358]
 collision_layer = 32
 script = ExtResource("1_g2els")
@@ -449,7 +452,7 @@ shape = SubResource("RectangleShape2D_8o6yl")
 [node name="arrow_hit" type="Area2D" parent="." unique_id=2082241619]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="arrow_hit" unique_id=824881684]
-position = Vector2(39, -20)
+position = Vector2(2, -23)
 shape = SubResource("CircleShape2D_8o6yl")
 
 [node name="attack_jump" type="Area2D" parent="." unique_id=1168476857]
@@ -457,3 +460,16 @@ shape = SubResource("CircleShape2D_8o6yl")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="attack_jump" unique_id=1428049446]
 position = Vector2(49, -43)
 shape = SubResource("RectangleShape2D_g2els")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=767816608]
+offset_left = 2.0
+offset_top = -96.0
+offset_right = 117.0
+offset_bottom = -88.0
+offset_transform_enabled = true
+theme_override_styles/fill = SubResource("StyleBoxFlat_g2els")
+show_percentage = false
+
+[connection signal="body_entered" from="attack_sword" to="." method="_on_attack_sword_body_entered"]
+[connection signal="body_entered" from="arrow_hit" to="." method="_on_arrow_hit_body_entered"]
+[connection signal="body_entered" from="attack_jump" to="." method="_on_attack_jump_body_entered"]

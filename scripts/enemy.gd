@@ -1,12 +1,13 @@
 extends CharacterBody2D
 
 @export_category("Stats")
-@export var health: int= 5
+@export var health: int=  20
 @onready var collision_shape_2d: CollisionShape2D = $attack/CollisionShape2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player = $"../player"
+@onready var health_bar: ProgressBar = $HealthBar
 
-@export var damage: int = 10
+@export var damage: int = 5
 
 @export var speed: int = 200
 @export var detect_range: int = 400  
@@ -29,7 +30,9 @@ func attack():
 	
 func take_damage(damage_taken: int) -> void:
 	health -= damage_taken
+	health_bar.value = health
 	if health <= 0:
+
 		death()
 		
 		
@@ -49,11 +52,7 @@ func attack_distance():
 		animated_sprite_2d.flip_h = direction.x < 0
 	else:
 		animated_sprite_2d.play("idle")
-		
-	
-
-
 
 func _on_attack_body_entered(body: Node2D) -> void:
-	if body.has_method("take_damage"):
+	if body != self and body.has_method("take_damage"):
 		body.take_damage(damage)

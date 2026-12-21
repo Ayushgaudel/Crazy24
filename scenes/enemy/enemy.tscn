@@ -233,6 +233,9 @@ size = Vector2(98, 71.75)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3pup"]
 size = Vector2(70.5625, 87.5)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a3pup"]
+bg_color = Color(0.66438687, 0, 0.24783233, 1)
+
 [node name="enemy" type="CharacterBody2D" unique_id=315972358]
 light_mask = 4
 script = ExtResource("1_a3pup")
@@ -261,5 +264,13 @@ input_pickable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack" unique_id=1756491756]
 position = Vector2(111.71875, -30.75)
 shape = SubResource("RectangleShape2D_a3pup")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=621605736]
+offset_left = 24.0
+offset_top = -82.0
+offset_right = 100.0
+offset_bottom = -77.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_a3pup")
+show_percentage = false
 
 [connection signal="body_entered" from="attack" to="." method="_on_attack_body_entered"]
