@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player = $"../player"
 @onready var health_bar: ProgressBar = $HealthBar
+@onready var attack2: Area2D = $attack
 
 @export var damage: int = 5
 
@@ -14,13 +15,15 @@ extends CharacterBody2D
 @export var attack_range: int = 70  
 var attacking = false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if attacking:
 		return
 	attack_distance()
 
 
 func attack():
+	
+
 	attacking = true
 	animated_sprite_2d.play("attack_right")
 	collision_shape_2d.disabled = false

@@ -12,11 +12,16 @@ extends CharacterBody2D
 @export var speed: int = 400
 @export var health: int = 100
 @onready var health_bar: ProgressBar = $HealthBar
+var hit_enemy = false
+
+
 
 func _ready() -> void:
 	health_bar.max_value = health
 	health_bar.value = health
-	
+	collision_shape_2d_3.disabled = true
+	collision_shape_2d_2.disabled = true   ## check var 2-7
+	collision_shape_2d.disabled = true
 	
 var attacking = false
 var arrow_attacking = false
@@ -79,11 +84,8 @@ func movement() -> void:
 		else:
 			animated_sprite_2d.play("idle")
 
-
-
-
 func attack():
-	
+	hit_enemy = false
 	collision_shape_2d.disabled = true
 	if Input.is_action_just_pressed("attack"):
 		attacking = true
@@ -92,11 +94,12 @@ func attack():
 		await animated_sprite_2d.animation_finished
 		attacking = false
 		collision_shape_2d.disabled = true
-
+		
 		
 		
 		
 func attack_arrow():
+	hit_enemy = false
 	collision_shape_2d_2.disabled = true
 	if Input.is_action_just_pressed("arrow"):
 		arrow_attacking = true
@@ -108,6 +111,7 @@ func attack_arrow():
 		
 		
 func jump_attack():
+	hit_enemy = false
 	collision_shape_2d_3.disabled = true
 	if Input.is_action_just_pressed("jumpattack"):
 		jump_attacking = true
@@ -119,19 +123,33 @@ func jump_attack():
 
 
 func _on_attack_sword_body_entered(body: Node2D) -> void:
-	if body != self and body.has_method("take_damage"):
+	if not hit_enemy and body!= self and body.has_method("take_damage"):
+		hit_enemy = true 
 		body.take_damage(attack_damage)
-
+		
+		
 func _on_attack_body_entered(body: Node2D) -> void:
-	if body != self and body.has_method("take_damage"):
-		body.take_damage(attack_damage)
+	if not hit_enemy and body!= self and body.has_method("take_damage"):
+		hit_enemy = true 
 
+		body.take_damage(attack_damage)
 
 func _on_arrow_hit_body_entered(body: Node2D) -> void:
-	if body != self and body.has_method("take_damage"):
+	if not hit_enemy and body!= self and body.has_method("take_damage"):
+		hit_enemy = true 
+		
 		body.take_damage(attack_damage)
-
 
 func _on_attack_jump_body_entered(body: Node2D) -> void:
-	if body != self and body.has_method("take_damage"):
+	if not hit_enemy and body!= self and body.has_method("take_damage"):
+		hit_enemy = true 
 		body.take_damage(attack_damage)
+		
+		
+func take_damage(damage_taken: int) -> void:
+	health -= damage_taken
+	
+	health_bar.value = health
+
+	if health <= 0:
+		get_tree().call_deferred("reload_current_scene")

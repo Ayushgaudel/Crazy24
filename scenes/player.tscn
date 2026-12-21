@@ -410,7 +410,7 @@ animations = [{
 size = Vector2(30, 34)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8o6yl"]
-size = Vector2(189.26953, 169)
+size = Vector2(275, 154)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8o6yl"]
 radius = 411.01947
@@ -446,7 +446,7 @@ collision_mask = 16
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack_sword" unique_id=754883526]
-position = Vector2(49.634766, -40.5)
+position = Vector2(50.5, -48)
 shape = SubResource("RectangleShape2D_8o6yl")
 
 [node name="arrow_hit" type="Area2D" parent="." unique_id=2082241619]
