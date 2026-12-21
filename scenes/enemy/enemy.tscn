@@ -239,6 +239,7 @@ bg_color = Color(0.66438687, 0, 0.24783233, 1)
 [node name="enemy" type="CharacterBody2D" unique_id=315972358]
 light_mask = 4
 script = ExtResource("1_a3pup")
+attack_range = 50
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2064702678]
 position = Vector2(49.000004, -35)
@@ -258,7 +259,7 @@ position = Vector2(50, -36)
 
 [node name="attack" type="Area2D" parent="." unique_id=582059012]
 collision_layer = 16
-collision_mask = 0
+collision_mask = 32
 input_pickable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack" unique_id=1756491756]

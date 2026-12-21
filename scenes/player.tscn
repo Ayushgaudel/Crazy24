@@ -441,8 +441,6 @@ shape = SubResource("RectangleShape2D_wlb43")
 position = Vector2(50, -36)
 
 [node name="attack_sword" type="Area2D" parent="." unique_id=2011975404]
-collision_layer = 0
-collision_mask = 16
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack_sword" unique_id=754883526]
@@ -452,7 +450,7 @@ shape = SubResource("RectangleShape2D_8o6yl")
 [node name="arrow_hit" type="Area2D" parent="." unique_id=2082241619]
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="arrow_hit" unique_id=824881684]
-position = Vector2(2, -23)
+position = Vector2(52, -35)
 shape = SubResource("CircleShape2D_8o6yl")
 
 [node name="attack_jump" type="Area2D" parent="." unique_id=1168476857]

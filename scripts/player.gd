@@ -10,13 +10,14 @@ extends CharacterBody2D
 @export var attack_damage: int = 10
 @export_category("Stats")
 @export var speed: int = 400
-@export var health: int = 100
+@export var health: int = 500
 @onready var health_bar: ProgressBar = $HealthBar
 var hit_enemy = false
 
 
 
 func _ready() -> void:
+	spawn_point = global_position
 	health_bar.max_value = health
 	health_bar.value = health
 	collision_shape_2d_3.disabled = true
@@ -27,9 +28,10 @@ var attacking = false
 var arrow_attacking = false
 var jump_attacking = false
 
-
+var spawn_point = Vector2.ZERO
 func _physics_process(_delta: float) -> void:
-	
+	if Input.is_action_just_pressed("respawn"):
+		global_position = spawn_point
 	if jump_attacking:
 		return
 	if arrow_attacking:
