@@ -41,7 +41,7 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wlb43"]
 
-[node name="coin" type="Area2D" unique_id=2011456210]
+[node name="coin" type="Area2D" unique_id=2011456210 groups=["coin"]]
 scale = Vector2(6, 6)
 collision_mask = 32
 script = ExtResource("1_i64fm")
@@ -49,7 +49,7 @@ script = ExtResource("1_i64fm")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1998146274]
 sprite_frames = SubResource("SpriteFrames_kahox")
 autoplay = "default"
-frame_progress = 0.42386863
+frame_progress = 0.46614876
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1459149737]
 shape = SubResource("CircleShape2D_wlb43")

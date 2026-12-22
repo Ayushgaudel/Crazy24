@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ng201yyawd77" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bfh4v08fkpvc3" path="res://assets/player assets/Soldier/Soldier with shadows/run_up.png" id="2_g2els"]
+[ext_resource type="FontFile" uid="uid://4wxfd0stu0r2" path="res://assets/font_regan/Regan-8O3r2.otf" id="3_dqkch"]
+[ext_resource type="Texture2D" uid="uid://m4cvghbsdn1o" path="res://assets/loots/Coin.png" id="4_qlg0r"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3vyb7"]
 load_path = "res://.godot/imported/Soldier.png-83474e0c162dda98ceb95816ab4b7c9c.ctex"
@@ -421,6 +423,22 @@ size = Vector2(265, 142)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g2els"]
 bg_color = Color(0.10668903, 0.59113806, 1.92523e-07, 1)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_wlb43"]
+radius = 116.10771
+
+[sub_resource type="LabelSettings" id="LabelSettings_dqkch"]
+font = ExtResource("3_dqkch")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_tuyoq"]
+font = ExtResource("3_dqkch")
+font_size = 20
+font_color = Color(1, 1, 1, 0.44705883)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlb43"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(30.375856, -0.35116577, 8.679012, 10.327847)
+
 [node name="player" type="CharacterBody2D" unique_id=315972358]
 collision_layer = 32
 script = ExtResource("1_g2els")
@@ -437,23 +455,24 @@ frame = 4
 position = Vector2(48, -36)
 shape = SubResource("RectangleShape2D_wlb43")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1968263819]
-position = Vector2(50, -36)
-
 [node name="attack_sword" type="Area2D" parent="." unique_id=2011975404]
+visible = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack_sword" unique_id=754883526]
+visible = false
 position = Vector2(50.5, -48)
 shape = SubResource("RectangleShape2D_8o6yl")
 
 [node name="arrow_hit" type="Area2D" parent="." unique_id=2082241619]
+visible = false
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="arrow_hit" unique_id=824881684]
 position = Vector2(52, -35)
 shape = SubResource("CircleShape2D_8o6yl")
 
 [node name="attack_jump" type="Area2D" parent="." unique_id=1168476857]
+visible = false
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="attack_jump" unique_id=1428049446]
 position = Vector2(49, -43)
@@ -468,6 +487,38 @@ offset_transform_enabled = true
 theme_override_styles/fill = SubResource("StyleBoxFlat_g2els")
 show_percentage = false
 
+[node name="coin_collect" type="Area2D" parent="." unique_id=1552534739]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="coin_collect" unique_id=1929677612]
+visible = false
+position = Vector2(53, -34)
+shape = SubResource("CircleShape2D_wlb43")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1968263819]
+position = Vector2(50, -36)
+
+[node name="coins" type="Label" parent="Camera2D" unique_id=1873336450]
+offset_left = -551.0
+offset_top = -315.0
+offset_right = -490.0
+offset_bottom = -292.0
+text = "COINS:"
+label_settings = SubResource("LabelSettings_dqkch")
+
+[node name="restart" type="Label" parent="Camera2D" unique_id=841199713]
+offset_left = 225.0
+offset_top = -318.0
+offset_right = 570.0
+offset_bottom = -289.0
+text = "PRESS R IF YOU GET STUCK"
+label_settings = SubResource("LabelSettings_tuyoq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=111291289]
+position = Vector2(-562.25, -310.75)
+scale = Vector2(2.0624971, 1.7499986)
+texture = SubResource("AtlasTexture_wlb43")
+
 [connection signal="body_entered" from="attack_sword" to="." method="_on_attack_sword_body_entered"]
 [connection signal="body_entered" from="arrow_hit" to="." method="_on_arrow_hit_body_entered"]
 [connection signal="body_entered" from="attack_jump" to="." method="_on_attack_jump_body_entered"]
+[connection signal="area_entered" from="coin_collect" to="." method="_on_coin_collect_area_entered"]
