@@ -42,6 +42,9 @@ func take_damage(damage_taken: int) -> void:
 		
 		
 func death():
+	var coin = preload("res://scenes/coin.tscn").instantiate()
+	coin.position = position
+	get_parent().call_deferred("add_child", coin)
 	queue_free()
 
 

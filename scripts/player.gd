@@ -167,7 +167,3 @@ func _on_coin_collect_area_entered(area: Area2D) -> void:
 func set_count(new_coin_count: int) -> void:
 	coin_cointer = new_coin_count
 	coins.text = "COIN:  " + str(coin_cointer)
-
-
-
-## add coin collect, enemy drop coin, shop to enhance the power, more enemy

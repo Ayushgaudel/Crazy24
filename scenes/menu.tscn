@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dai0cbovwwvb0"]
+
+[ext_resource type="Texture2D" uid="uid://ccdge3bjr0icf" path="res://Screenshot 2026-12-24 at 12.31.37 AM.png" id="1_vjb58"]
+[ext_resource type="FontFile" uid="uid://4wxfd0stu0r2" path="res://assets/font_regan/Regan-8O3r2.otf" id="1_yqeox"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wlb43"]
+texture = ExtResource("1_vjb58")
+modulate_color = Color(0.8076375, 0.8076375, 0.8076375, 0.404)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqeox"]
+bg_color = Color(0.97883946, 0.010639398, 7.70092e-07, 1)
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.55785054, 0.15385169, 9.62615e-08, 0.8509804)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjb58"]
+bg_color = Color(0.16864142, 0.4965045, 0.99999994, 1)
+corner_radius_top_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.35144445, 0.4533655, 0.8509804)
+shadow_size = 10
+
+[node name="menu" type="Control" unique_id=1520394867]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="Panel" type="Panel" parent="." unique_id=167914845]
+layout_mode = 0
+offset_left = -1708.0
+offset_top = -1194.0
+offset_right = 1704.0
+offset_bottom = 1056.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_wlb43")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=695538987]
+layout_mode = 0
+offset_left = -27.0
+offset_top = -187.0
+offset_right = 65.0
+offset_bottom = 64.0
+offset_transform_enabled = true
+theme_override_constants/separation = 100
+
+[node name="play" type="Button" parent="VBoxContainer" unique_id=1441219559]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yqeox")
+text = "PLAY:"
+
+[node name="options" type="Button" parent="VBoxContainer" unique_id=1510992286]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
+text = "OPTIONS"
+
+[node name="options2" type="Button" parent="VBoxContainer" unique_id=96733744]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+theme_override_fonts/font = ExtResource("1_yqeox")
+theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
+text = "QUIT"
