@@ -158,7 +158,7 @@ func take_damage(damage_taken: int) -> void:
 		get_tree().call_deferred("reload_current_scene")
 
 
-
+  
 func _on_coin_collect_area_entered(area: Area2D) -> void:
 	if area.is_in_group("coin"):
 		set_count(coin_cointer + 1)

@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dai0cbovwwvb0"]
 
+[ext_resource type="Script" uid="uid://b8ttcpmfandpa" path="res://scripts/menu.gd" id="1_con2f"]
 [ext_resource type="Texture2D" uid="uid://ccdge3bjr0icf" path="res://Screenshot 2026-12-24 at 12.31.37 AM.png" id="1_vjb58"]
 [ext_resource type="FontFile" uid="uid://4wxfd0stu0r2" path="res://assets/font_regan/Regan-8O3r2.otf" id="1_yqeox"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wlb43"]
 texture = ExtResource("1_vjb58")
-modulate_color = Color(0.8076375, 0.8076375, 0.8076375, 0.404)
+modulate_color = Color(0.54994917, 0.54994917, 0.54994917, 0.404)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqeox"]
 bg_color = Color(0.97883946, 0.010639398, 7.70092e-07, 1)
@@ -21,6 +22,21 @@ corner_radius_bottom_left = 20
 shadow_color = Color(0, 0.35144445, 0.4533655, 0.8509804)
 shadow_size = 10
 
+[sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
+font = ExtResource("1_yqeox")
+font_size = 32
+font_color = Color(0.94622356, 1, 0.97814435, 0.492)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vjb58"]
+font = ExtResource("1_yqeox")
+font_size = 64
+font_color = Color(1.540184e-06, 0.46669286, 0.66941786, 1)
+outline_size = 25
+outline_color = Color(7.70092e-07, 0.27528623, 0.3544427, 0.6627451)
+shadow_size = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(10, 10)
+
 [node name="menu" type="Control" unique_id=1520394867]
 layout_mode = 3
 anchors_preset = 8
@@ -31,12 +47,13 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+script = ExtResource("1_con2f")
 
 [node name="Panel" type="Panel" parent="." unique_id=167914845]
 layout_mode = 0
-offset_left = -1708.0
+offset_left = -1707.0
 offset_top = -1194.0
-offset_right = 1704.0
+offset_right = 1705.0
 offset_bottom = 1056.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_wlb43")
 
@@ -67,7 +84,7 @@ theme_override_fonts/font = ExtResource("1_yqeox")
 theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
 text = "OPTIONS"
 
-[node name="options2" type="Button" parent="VBoxContainer" unique_id=96733744]
+[node name="quit" type="Button" parent="VBoxContainer" unique_id=96733744]
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -75,3 +92,25 @@ offset_transform_scale = Vector2(3, 3)
 theme_override_fonts/font = ExtResource("1_yqeox")
 theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
 text = "QUIT"
+
+[node name="Label" type="Label" parent="." unique_id=185574444]
+layout_mode = 0
+offset_left = -568.0
+offset_top = 290.0
+offset_right = -117.0
+offset_bottom = 355.0
+text = "KILL THEM ALL "
+label_settings = SubResource("LabelSettings_wlb43")
+
+[node name="Label2" type="Label" parent="." unique_id=1577289814]
+layout_mode = 0
+offset_left = -235.0
+offset_top = -314.0
+offset_right = 296.0
+offset_bottom = -249.0
+text = "ACTION GAME"
+label_settings = SubResource("LabelSettings_vjb58")
+
+[connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]
