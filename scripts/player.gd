@@ -6,6 +6,7 @@ extends CharacterBody2D
 @onready var collision_shape_2d_2: CollisionShape2D = $arrow_hit/CollisionShape2D2
 @onready var collision_shape_2d_3: CollisionShape2D = $attack_jump/CollisionShape2D3
 
+@onready var coins: Label = %coins
 
 @export var attack_damage: int = 10
 @export_category("Stats")
@@ -165,3 +166,8 @@ func _on_coin_collect_area_entered(area: Area2D) -> void:
 
 func set_count(new_coin_count: int) -> void:
 	coin_cointer = new_coin_count
+	coins.text = "COIN:  " + str(coin_cointer)
+
+
+
+## add coin collect, enemy drop coin, shop to enhance the power, more enemy
