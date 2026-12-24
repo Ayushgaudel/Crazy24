@@ -12,27 +12,27 @@ extends CharacterBody2D
 
 @export var speed: int = 150
 @export var detect_range: int = 400  
-@export var attack_range: int = 70  
+@export var attack_range: int = 90
 var attacking = false
 
 func _ready() -> void:
 	health_bar.max_value = health
 	health_bar.value = health
+	add_collision_exception_with(player)
+	
+	
 func _physics_process(_delta: float) -> void:
 	if attacking:
 		return
 	attack_distance()
 
-
 func attack():
-	
-
 	attacking = true
 	animated_sprite_2d.play("attack_right")
-	collision_shape_2d.disabled = false
+	player.take_damage(damage)
 	await animated_sprite_2d.animation_finished
-	collision_shape_2d.disabled= true
 	attacking = false
+	
 	
 func take_damage(damage_taken: int) -> void:
 	health -= damage_taken
@@ -64,8 +64,3 @@ func attack_distance():
 		animated_sprite_2d.flip_h = direction.x < 0
 	else:
 		animated_sprite_2d.play("idle")
-
-func _on_attack_body_entered(body: Node2D) -> void:
-
-	if body == player:
-		body.take_damage(damage)

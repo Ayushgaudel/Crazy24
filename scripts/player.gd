@@ -14,7 +14,7 @@ extends CharacterBody2D
 @export var health: int = 500
 @onready var health_bar: ProgressBar = $HealthBar
 var hit_enemy = false
-
+var hurting = false
 var coin_cointer = 0
 
 func _ready() -> void:
@@ -43,6 +43,7 @@ func _physics_process(_delta: float) -> void:
 	attack()
 	attack_arrow()
 	jump_attack()
+
 	
 	
 func movement() -> void:
@@ -67,9 +68,11 @@ func movement() -> void:
 			move_direction.y += 1
 			
 		velocity = move_direction.normalized() * speed
-	
 		move_and_slide()	
 		
+		if hurting:
+			return
+			
 		
 		if move_direction.x > 0:
 			animated_sprite_2d.flip_h = false
@@ -151,9 +154,11 @@ func _on_attack_jump_body_entered(body: Node2D) -> void:
 		
 func take_damage(damage_taken: int) -> void:
 	health -= damage_taken
-	
 	health_bar.value = health
-
+	hurting = true
+	animated_sprite_2d.play("player_damage")
+	await animated_sprite_2d.animation_finished
+	hurting = false
 	if health <= 0:
 		get_tree().call_deferred("reload_current_scene")
 
