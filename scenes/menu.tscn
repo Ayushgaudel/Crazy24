@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dai0cbovwwvb0"]
 
 [ext_resource type="Script" uid="uid://b8ttcpmfandpa" path="res://scripts/menu.gd" id="1_con2f"]
-[ext_resource type="Texture2D" uid="uid://ccdge3bjr0icf" path="res://Screenshot 2026-12-24 at 12.31.37 AM.png" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://ccdge3bjr0icf" path="res://any/Screenshot 2026-12-24 at 12.31.37 AM.png" id="1_vjb58"]
 [ext_resource type="FontFile" uid="uid://4wxfd0stu0r2" path="res://assets/font_regan/Regan-8O3r2.otf" id="1_yqeox"]
+[ext_resource type="FontFile" uid="uid://cavfr3a8ocix2" path="res://assets/font_regan/Regan-YqoVa.ttf" id="4_mhnvy"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wlb43"]
 texture = ExtResource("1_vjb58")
@@ -21,6 +22,11 @@ corner_radius_top_right = 20
 corner_radius_bottom_left = 20
 shadow_color = Color(0, 0.35144445, 0.4533655, 0.8509804)
 shadow_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_con2f"]
+font = ExtResource("4_mhnvy")
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wlb43"]
 font = ExtResource("1_yqeox")
@@ -61,8 +67,8 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_wlb43")
 layout_mode = 0
 offset_left = -27.0
 offset_top = -187.0
-offset_right = 65.0
-offset_bottom = 64.0
+offset_right = 72.0
+offset_bottom = 98.0
 offset_transform_enabled = true
 theme_override_constants/separation = 100
 
@@ -75,14 +81,27 @@ theme_override_fonts/font = ExtResource("1_yqeox")
 theme_override_styles/normal = SubResource("StyleBoxFlat_yqeox")
 text = "PLAY:"
 
-[node name="options" type="Button" parent="VBoxContainer" unique_id=1510992286]
+[node name="guide" type="Button" parent="VBoxContainer" unique_id=1510992286]
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true
 offset_transform_scale = Vector2(3, 3)
 theme_override_fonts/font = ExtResource("1_yqeox")
 theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
-text = "OPTIONS"
+text = "guide"
+
+[node name="text_guide" type="Label" parent="VBoxContainer/guide" unique_id=605571004]
+visible = false
+layout_mode = 0
+offset_left = 14.0
+offset_top = 84.0
+offset_right = 641.0
+offset_bottom = 181.0
+text = "just play you don't
+need any guide
+you are the hero
+"
+label_settings = SubResource("LabelSettings_con2f")
 
 [node name="quit" type="Button" parent="VBoxContainer" unique_id=96733744]
 layout_mode = 2
@@ -112,5 +131,6 @@ text = "ACTION GAME"
 label_settings = SubResource("LabelSettings_vjb58")
 
 [connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="VBoxContainer/options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/guide" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/guide" to="." method="_on_guide_pressed"]
 [connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

@@ -1,5 +1,6 @@
 extends Control
 
+@onready var text_guide: Label = $VBoxContainer/guide/text_guide
 
 
 func _on_play_pressed() -> void:
@@ -8,11 +9,14 @@ func _on_play_pressed() -> void:
 
 
 
-func _on_options_pressed() -> void:
-	pass # Replace with function body.
 
 
 
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_guide_pressed() -> void:
+
+	text_guide.visible = not text_guide.visible

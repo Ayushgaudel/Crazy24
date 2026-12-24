@@ -428,7 +428,7 @@ radius = 116.10771
 
 [sub_resource type="LabelSettings" id="LabelSettings_dqkch"]
 font = ExtResource("3_dqkch")
-font_size = 20
+font_size = 30
 
 [sub_resource type="LabelSettings" id="LabelSettings_tuyoq"]
 font = ExtResource("3_dqkch")
@@ -499,11 +499,20 @@ position = Vector2(50, -36)
 
 [node name="coins" type="Label" parent="Camera2D" unique_id=1873336450]
 unique_name_in_owner = true
-offset_left = -551.0
-offset_top = -315.0
-offset_right = -490.0
-offset_bottom = -292.0
+offset_left = -520.0
+offset_top = -312.0
+offset_right = -406.0
+offset_bottom = -282.0
 text = "COINS:"
+label_settings = SubResource("LabelSettings_dqkch")
+
+[node name="coins2" type="Label" parent="Camera2D" unique_id=996793301]
+unique_name_in_owner = true
+offset_left = -551.0
+offset_top = -272.0
+offset_right = -378.0
+offset_bottom = -249.0
+text = "Kill Them"
 label_settings = SubResource("LabelSettings_dqkch")
 
 [node name="restart" type="Label" parent="Camera2D" unique_id=841199713]
@@ -515,8 +524,8 @@ text = "PRESS R IF YOU GET STUCK"
 label_settings = SubResource("LabelSettings_tuyoq")
 
 [node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=111291289]
-position = Vector2(-562.25, -310.75)
-scale = Vector2(2.0624971, 1.7499986)
+position = Vector2(-550.25, -304.25)
+scale = Vector2(5.062498, 3.0499978)
 texture = SubResource("AtlasTexture_wlb43")
 
 [connection signal="body_entered" from="attack_sword" to="." method="_on_attack_sword_body_entered"]

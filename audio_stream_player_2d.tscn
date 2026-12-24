@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://caf0sgjpsls31"]
+
+[ext_resource type="AudioStream" uid="uid://cl68lmjpqm1jy" path="res://any/retro background music.mp3" id="1_d2dya"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" unique_id=1791883298]
+stream = ExtResource("1_d2dya")
+autoplay = true
