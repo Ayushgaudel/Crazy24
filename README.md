@@ -4,9 +4,13 @@
 This is a kill 0.2 game, here you have to kill enemy. 
 
 You have different options to kill the enemy, i mean different attacks.
+Here you can kill the enemy and get coins dropped by them.
+you have health bar and enemy too have health bar
 
+The crazy thing is that after you go towards the castle there are more advanced
+enemy with more health and damage.
 
-
+This game is difficult, you can kill all the enemy because health doesn't recover here its same as real life. So before playing read this readme properly.
 
 ### How to play:
 
@@ -25,7 +29,7 @@ For attack: this part is to be understood to play properly,
 ### Features:
 There is not much for now but you can kill enemy and get coin drop, in futher you 
 could more weapons.
-
+One crazy thing is that, if you get stuck somewhere, press "R" to get respawn in your spawn position, your game doesn't respawn don't need to worry about that.
 
 ### Screenshots:
 
