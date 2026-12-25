@@ -1,6 +1,9 @@
 extends Control
 
 @onready var text_guide: Label = $VBoxContainer/guide/text_guide
+@onready var label_3: Label = $Label3
+@onready var label_2: Label = $Label2
+
 
 
 func _on_play_pressed() -> void:
@@ -9,7 +12,13 @@ func _on_play_pressed() -> void:
 
 
 
-
+func _ready() -> void:
+	if Engine.get_meta("is_died", false):
+		$Label3.visible = true
+		$Label2.visible = false
+		Engine.set_meta("is_died", false)
+		
+		
 
 
 

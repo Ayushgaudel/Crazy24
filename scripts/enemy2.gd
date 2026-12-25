@@ -16,6 +16,13 @@ extends CharacterBody2D
 @export var attack_range: int = 70  
 var attacking = false
 
+
+
+func _ready() -> void:
+	health_bar.max_value = health
+	health_bar.value = health
+	add_collision_exception_with(player)
+
 func _physics_process(_delta: float) -> void:
 	if attacking:
 		return

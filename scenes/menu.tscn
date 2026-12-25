@@ -36,11 +36,11 @@ font_color = Color(0.94622356, 1, 0.97814435, 0.492)
 [sub_resource type="LabelSettings" id="LabelSettings_vjb58"]
 font = ExtResource("1_yqeox")
 font_size = 64
-font_color = Color(1.540184e-06, 0.46669286, 0.66941786, 1)
+font_color = Color(0.7499865, 1.6123802e-06, 1.92523e-07, 1)
 outline_size = 25
-outline_color = Color(7.70092e-07, 0.27528623, 0.3544427, 0.6627451)
+outline_color = Color(0.021851005, 0, 0.0029563892, 0.6627451)
 shadow_size = 5
-shadow_color = Color(0, 0, 0, 1)
+shadow_color = Color(1, 0.5355779, 0.07273761, 1)
 shadow_offset = Vector2(10, 10)
 
 [node name="menu" type="Control" unique_id=1520394867]
@@ -130,7 +130,17 @@ offset_bottom = -249.0
 text = "ACTION GAME"
 label_settings = SubResource("LabelSettings_vjb58")
 
+[node name="Label3" type="Label" parent="." unique_id=155606102]
+visible = false
+layout_mode = 0
+offset_left = -176.0
+offset_top = -306.0
+offset_right = 355.0
+offset_bottom = -241.0
+text = "you died!!"
+label_settings = SubResource("LabelSettings_vjb58")
+
 [connection signal="pressed" from="VBoxContainer/play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="VBoxContainer/guide" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/guide" to="." method="_on_guide_pressed"]
+[connection signal="pressed" from="VBoxContainer/guide" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="VBoxContainer/quit" to="." method="_on_quit_pressed"]

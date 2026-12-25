@@ -445,10 +445,8 @@ script = ExtResource("1_g2els")
 position = Vector2(48.000004, -35)
 scale = Vector2(4.5950003, 4.0450006)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"player_damage"
+animation = &"die"
 autoplay = "idle"
-frame = 3
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818124628]
 position = Vector2(48, -36)

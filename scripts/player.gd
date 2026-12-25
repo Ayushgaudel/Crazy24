@@ -6,7 +6,9 @@ extends CharacterBody2D
 @onready var collision_shape_2d_2: CollisionShape2D = $arrow_hit/CollisionShape2D2
 @onready var collision_shape_2d_3: CollisionShape2D = $attack_jump/CollisionShape2D3
 
+
 @onready var coins: Label = %coins
+
 
 @export var attack_damage: int = 10
 @export_category("Stats")
@@ -16,6 +18,8 @@ extends CharacterBody2D
 var hit_enemy = false
 var hurting = false
 var coin_cointer = 0
+
+var is_dead = false
 
 func _ready() -> void:
 	spawn_point = global_position
@@ -30,9 +34,17 @@ var arrow_attacking = false
 var jump_attacking = false
 
 var spawn_point = Vector2.ZERO
+
+
+
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("respawn"):
 		global_position = spawn_point
+		is_dead = false
+		health = 100
+		health_bar.value = health
+	if is_dead:
+		return	
 	if jump_attacking:
 		return
 	if arrow_attacking:
@@ -73,7 +85,7 @@ func movement() -> void:
 		if hurting:
 			return
 			
-		
+	
 		if move_direction.x > 0:
 			animated_sprite_2d.flip_h = false
 			animated_sprite_2d.play("run_right")
@@ -153,15 +165,27 @@ func _on_attack_jump_body_entered(body: Node2D) -> void:
 		
 		
 func take_damage(damage_taken: int) -> void:
+	if is_dead:
+		return
+		
 	health -= damage_taken
 	health_bar.value = health
+
+	if health <= 0:
+		is_dead = true 
+		animated_sprite_2d.play("die")
+		await animated_sprite_2d.animation_finished
+		Engine.set_meta("is_died", true)
+		
+		
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+
+		return
+		
 	hurting = true
 	animated_sprite_2d.play("player_damage")
 	await animated_sprite_2d.animation_finished
 	hurting = false
-	if health <= 0:
-		get_tree().call_deferred("reload_current_scene")
-
 
   
 func _on_coin_collect_area_entered(area: Area2D) -> void:

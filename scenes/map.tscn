@@ -141,7 +141,16 @@ position = Vector2(-990, 704)
 position = Vector2(-592, 2849)
 
 [node name="enemy3" parent="powerenemy" unique_id=1822597519 instance=ExtResource("20_m335s")]
-position = Vector2(-833, 6272)
+position = Vector2(-99, 6780)
+
+[node name="enemy18" parent="powerenemy" unique_id=682347987 instance=ExtResource("20_m335s")]
+position = Vector2(-380, 5759)
+
+[node name="enemy19" parent="powerenemy" unique_id=195339573 instance=ExtResource("20_m335s")]
+position = Vector2(-859, 5918)
+
+[node name="enemy20" parent="powerenemy" unique_id=80436485 instance=ExtResource("20_m335s")]
+position = Vector2(594, 6324)
 
 [node name="enemy16" parent="powerenemy" unique_id=672487099 instance=ExtResource("20_m335s")]
 position = Vector2(-969, 5368)
