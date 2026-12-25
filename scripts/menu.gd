@@ -18,7 +18,6 @@ func _ready() -> void:
 		$Label2.visible = false
 		Engine.set_meta("is_died", false)
 		
-		
 
 
 

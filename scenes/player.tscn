@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cnp70m0osw4sh" path="res://assets/player assets/Soldier/Soldier with shadows/Soldier.png" id="2_qlg0r"]
 [ext_resource type="FontFile" uid="uid://4wxfd0stu0r2" path="res://assets/font_regan/Regan-8O3r2.otf" id="3_dqkch"]
 [ext_resource type="Texture2D" uid="uid://m4cvghbsdn1o" path="res://assets/loots/Coin.png" id="4_qlg0r"]
+[ext_resource type="Script" uid="uid://bufjrq7kbdjmn" path="res://scripts/camera_2d.gd" id="4_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
 atlas = ExtResource("2_qlg0r")
@@ -493,6 +494,7 @@ shape = SubResource("CircleShape2D_wlb43")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1968263819]
 position = Vector2(50, -36)
+script = ExtResource("4_tuyoq")
 
 [node name="coins" type="Label" parent="Camera2D" unique_id=1873336450]
 unique_name_in_owner = true

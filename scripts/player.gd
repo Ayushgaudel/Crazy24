@@ -5,6 +5,7 @@ extends CharacterBody2D
 
 @onready var collision_shape_2d_2: CollisionShape2D = $arrow_hit/CollisionShape2D2
 @onready var collision_shape_2d_3: CollisionShape2D = $attack_jump/CollisionShape2D3
+@onready var camera_2d: Camera2D = $Camera2D
 
 
 @onready var coins: Label = %coins
@@ -144,25 +145,23 @@ func _on_attack_sword_body_entered(body: Node2D) -> void:
 	if not hit_enemy and body!= self and body.has_method("take_damage"):
 		hit_enemy = true 
 		body.take_damage(attack_damage)
+		$Camera2D.screen_shake(15, 0.3)
 		
+
 		
-func _on_attack_body_entered(body: Node2D) -> void:
-	if not hit_enemy and body!= self and body.has_method("take_damage"):
-		hit_enemy = true 
-
-		body.take_damage(attack_damage)
-
 func _on_arrow_hit_body_entered(body: Node2D) -> void:
 	if not hit_enemy and body!= self and body.has_method("take_damage"):
 		hit_enemy = true 
 		
 		body.take_damage(attack_damage)
-
+		$Camera2D.screen_shake(5, 0.25)
+		
+		
 func _on_attack_jump_body_entered(body: Node2D) -> void:
 	if not hit_enemy and body!= self and body.has_method("take_damage"):
 		hit_enemy = true 
 		body.take_damage(attack_damage)
-		
+		$Camera2D.screen_shake(50, 0.4)
 		
 func take_damage(damage_taken: int) -> void:
 	if is_dead:
