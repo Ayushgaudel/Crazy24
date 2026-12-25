@@ -48,6 +48,8 @@ if you press quit the game will quit.
 This is how my game looks while playing, you can now use that attacks manual and attack them all
 ripe them alllll!!!
 
+### CAMERASHAKE:
+There is realistic effect when you hit enemy.
 
 ### My inspiration:
 This is a game where i could fully moodify what i want, i am bored of playing others boring game, so i am making my own(not finished yet, will add more features)
